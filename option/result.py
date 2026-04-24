@@ -112,7 +112,7 @@ class Result(Generic[T, E]):
             >>> Err(1).is_ok
             False
         """
-        return self._is_ok
+        pass
 
     @property
     def is_err(self) -> bool:
@@ -125,7 +125,7 @@ class Result(Generic[T, E]):
             >>> Err(1).is_err
             True
         """
-        return not self._is_ok
+        pass
 
     def ok(self) -> Option[T]:
         """
@@ -141,7 +141,7 @@ class Result(Generic[T, E]):
             >>> Err(1).ok()
             NONE
         """
-        return Option.Some(self._val) if self._is_ok else NONE  # type: ignore
+        pass
 
     def err(self) -> Option[E]:
         """
@@ -157,7 +157,7 @@ class Result(Generic[T, E]):
             >>> Err(1).err()
             Some(1)
         """
-        return NONE if self._is_ok else Option.Some(self._val)  # type: ignore
+        pass
 
     def map(self, op: Callable[[T], U]) -> 'Union[Result[U, E], Result[T, E]]':
         """
@@ -177,7 +177,7 @@ class Result(Generic[T, E]):
             >>> Err(1).map(lambda x: x * 2)
             Err(1)
         """
-        return self._type.Ok(op(self._val)) if self._is_ok else self  # type: ignore
+        pass
 
     def flatmap(self, op: 'Callable[[T], Result[U, E]]') -> 'Result[U, E]':
         """
@@ -205,7 +205,7 @@ class Result(Generic[T, E]):
             >>> Err(3).flatmap(sq).flatmap(sq)
             Err(3)
         """
-        return op(self._val) if self._is_ok else self  # type: ignore
+        pass
 
     def map_err(self, op: Callable[[E], F]) -> 'Union[Result[T, F], Result[T, E]]':
         """
@@ -225,7 +225,7 @@ class Result(Generic[T, E]):
             >>> Err(1).map_err(lambda x: x * 2)
             Err(2)
         """
-        return self if self._is_ok else self._type.Err(op(self._val))  # type: ignore
+        pass
 
     def unwrap(self) -> T:
         """
@@ -247,9 +247,7 @@ class Result(Generic[T, E]):
             ...     print(e)
             1
         """
-        if self._is_ok:
-            return self._val  # type: ignore
-        raise ValueError(self._val)
+        pass
 
     def unwrap_or(self, optb: T) -> T:
         """
@@ -272,7 +270,7 @@ class Result(Generic[T, E]):
             >>> Err(1).unwrap_or(2)
             2
         """
-        return self._val if self._is_ok else optb  # type: ignore
+        pass
 
     def unwrap_or_else(self, op: Callable[[E], U]) -> Union[T, U]:
         """
@@ -292,7 +290,7 @@ class Result(Generic[T, E]):
             >>> Err(1).unwrap_or_else(lambda e: e * 10)
             10
         """
-        return self._val if self._is_ok else op(self._val)  # type: ignore
+        pass
 
     def expect(self, msg: object) -> T:
         """
@@ -319,9 +317,7 @@ class Result(Generic[T, E]):
             ...     print(e)
             no
         """
-        if self._is_ok:
-            return self._val  # type: ignore
-        raise ValueError(msg)
+        pass
 
     def unwrap_err(self) -> E:
         """
@@ -344,9 +340,7 @@ class Result(Generic[T, E]):
             >>> Err('Oh No').unwrap_err()
             'Oh No'
         """
-        if self._is_ok:
-            raise ValueError(self._val)
-        return self._val  # type: ignore
+        pass
 
     def expect_err(self, msg: object) -> E:
         """
@@ -373,9 +367,7 @@ class Result(Generic[T, E]):
             >>> Err(1).expect_err('Yes')
             1
         """
-        if self._is_ok:
-            raise ValueError(msg)
-        return self._val  # type: ignore
+        pass
 
     def __repr__(self) -> str:
         return f'Ok({self._val!r})' if self._is_ok else f'Err({self._val!r})'

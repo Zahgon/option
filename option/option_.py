@@ -128,7 +128,7 @@ class Option(Generic[T]):
             >>> NONE.is_some
             False
         """
-        return self._is_some
+        pass
 
     @property
     def is_none(self) -> bool:
@@ -141,7 +141,7 @@ class Option(Generic[T]):
             >>> NONE.is_none
             True
         """
-        return not self._is_some
+        pass
 
     def expect(self, msg: object) -> T:
         """
@@ -165,9 +165,7 @@ class Option(Generic[T]):
             ...     print(e)
             Oh No!
         """
-        if self._is_some:
-            return self._val
-        raise ValueError(msg)
+        pass
 
     def unwrap(self) -> T:
         """
@@ -188,14 +186,12 @@ class Option(Generic[T]):
             ...     print(e)
             Value is NONE.
         """
-        return self.value
+        pass
 
     @property
     def value(self) -> T:
         """Property version of :py:meth:`unwrap`."""
-        if self._is_some:
-            return self._val
-        raise ValueError('Value is NONE.')
+        pass
 
     def unwrap_or(self, default: U) -> Union[T, U]:
         """
@@ -218,7 +214,7 @@ class Option(Generic[T]):
             >>> NONE.unwrap_or(0)
             0
         """
-        return self.unwrap_or_else(lambda: default)
+        pass
 
     def unwrap_or_else(self, callback: Callable[[], U]) -> Union[T, U]:
         """
@@ -237,7 +233,7 @@ class Option(Generic[T]):
             >>> NONE.unwrap_or_else(lambda: 'ha')
             'ha'
         """
-        return self._val if self._is_some else callback()
+        pass
 
     def map(self, callback: Callable[[T], U]) -> 'Option[U]':
         """
@@ -257,7 +253,7 @@ class Option(Generic[T]):
             >>> NONE.map(lambda x: x * x)
             NONE
         """
-        return self._type.Some(callback(self._val)) if self._is_some else NONE  # type: ignore
+        pass
 
     def map_or(self, callback: Callable[[T], U], default: A) -> Union[U, A]:
         """
@@ -281,7 +277,7 @@ class Option(Generic[T]):
             >>> NONE.map_or(lambda x: x * x, 1)
             1
         """
-        return callback(self._val) if self._is_some else default
+        pass
 
     def map_or_else(self, callback: Callable[[T], U], default: Callable[[], A]) -> Union[U, A]:
         """
@@ -302,7 +298,7 @@ class Option(Generic[T]):
             >>> NONE.map_or_else(lambda x: x * x, lambda: 1)
             1
         """
-        return callback(self._val) if self._is_some else default()
+        pass
 
     def flatmap(self, callback: 'Callable[[T], Option[U]]') -> 'Option[U]':
         """
@@ -333,7 +329,7 @@ class Option(Generic[T]):
             >>> NONE.flatmap(square).flatmap(square)
             NONE
         """
-        return callback(self._val) if self._is_some else NONE  # type: ignore
+        pass
 
     def filter(self, predicate: Callable[[T], bool]) -> 'Option[T]':
         """
@@ -356,9 +352,7 @@ class Option(Generic[T]):
             >>> NONE.filter(lambda x: True)
             NONE
         """
-        if self._is_some and predicate(self._val):
-            return self
-        return NONE  # type: ignore
+        pass
 
     def get(
             self: 'Option[Mapping[K,V]]',
@@ -389,9 +383,7 @@ class Option(Generic[T]):
             >>> NONE.get('hi')
             NONE
         """
-        if self._is_some:
-            return self._type.maybe(self._val.get(key, default))  # type: ignore
-        return self._type.maybe(default)  # type: ignore
+        pass
 
     def __hash__(self) -> int:
         return hash((self.__class__, self._is_some, self._val))
